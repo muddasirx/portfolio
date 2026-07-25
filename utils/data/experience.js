@@ -2,13 +2,13 @@ export const experiences = [
   {
     id: 1,
     title: "Cloud Intern",
-    company: "Cloudelligent [Onsite]",
+    company: "Cloudelligent - [Onsite]",
     duration: "(May 2026 - Present)"
   },
   {
     id: 2,
     title: 'DevOps Engineer',
-    company: "FreeLancer [Remote]",
+    company: "FreeLancer - [Remote]",
     duration: "(Jan 2026 - April 2026)"
   },
   // {
