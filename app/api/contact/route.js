@@ -2,19 +2,7 @@ import axios from 'axios';
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-// Create and configure Nodemailer transporter
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  host: 'smtp.gmail.com',
-  port: 587,
-  secure: false, 
-  auth: {
-    user: process.env.EMAIL_ADDRESS,
-    pass: process.env.GMAIL_PASSKEY, 
-  },
-});
-
-// Helper function to send a message via Telegram
+// Helper function to send a message via Telegram (Optional)
 async function sendTelegramMessage(token, chat_id, message) {
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
   try {
@@ -27,7 +15,7 @@ async function sendTelegramMessage(token, chat_id, message) {
     console.error('Error sending Telegram message:', error.response?.data || error.message);
     return false;
   }
-};
+}
 
 // HTML email template
 const generateEmailTemplate = (name, email, userMessage) => `
@@ -49,8 +37,19 @@ const generateEmailTemplate = (name, email, userMessage) => `
 async function sendEmail(payload, message) {
   const { name, email, message: userMessage } = payload;
   
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
+    auth: {
+      user: process.env.EMAIL_ADDRESS,
+      pass: process.env.GMAIL_PASSKEY,
+    },
+  });
+
   const mailOptions = {
-    from: "Portfolio", 
+    from: `"Portfolio Contact Form" <${process.env.EMAIL_ADDRESS}>`, 
     to: process.env.EMAIL_ADDRESS, 
     subject: `New Message From ${name}`, 
     text: message, 
@@ -65,41 +64,54 @@ async function sendEmail(payload, message) {
     console.error('Error while sending email:', error.message);
     return false;
   }
-};
+}
 
 export async function POST(request) {
   try {
     const payload = await request.json();
     const { name, email, message: userMessage } = payload;
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chat_id = process.env.TELEGRAM_CHAT_ID;
 
-    // Validate environment variables
-    if (!token || !chat_id) {
+    if (!name || !email || !userMessage) {
       return NextResponse.json({
         success: false,
-        message: 'Telegram token or chat ID is missing.',
+        message: 'Name, email, and message are required fields.',
       }, { status: 400 });
+    }
+
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chat_id = process.env.TELEGRAM_CHAT_ID;
+    const emailAddress = process.env.EMAIL_ADDRESS;
+    const gmailPasskey = process.env.GMAIL_PASSKEY;
+
+    // Validate email configuration
+    if (!emailAddress || !gmailPasskey) {
+      console.error('EMAIL_ADDRESS or GMAIL_PASSKEY missing in environment variables.');
+      return NextResponse.json({
+        success: false,
+        message: 'Server email credentials are not configured (EMAIL_ADDRESS / GMAIL_PASSKEY).',
+      }, { status: 500 });
     }
 
     const message = `New message from ${name}\n\nEmail: ${email}\n\nMessage:\n\n${userMessage}\n\n`;
 
-    // Send Telegram message
-    const telegramSuccess = await sendTelegramMessage(token, chat_id, message);
+    // Send Telegram message if token and chat_id are configured
+    if (token && chat_id) {
+      await sendTelegramMessage(token, chat_id, message);
+    }
 
     // Send email
     const emailSuccess = await sendEmail(payload, message);
 
-    if (telegramSuccess && emailSuccess) {
+    if (emailSuccess) {
       return NextResponse.json({
         success: true,
-        message: 'Message and email sent successfully!',
+        message: 'Message sent successfully!',
       }, { status: 200 });
     }
 
     return NextResponse.json({
       success: false,
-      message: 'Failed to send message or email.',
+      message: 'Failed to send email. Please check server email credentials.',
     }, { status: 500 });
   } catch (error) {
     console.error('API Error:', error.message);
@@ -108,4 +120,4 @@ export async function POST(request) {
       message: 'Server error occurred.',
     }, { status: 500 });
   }
-};
+}
