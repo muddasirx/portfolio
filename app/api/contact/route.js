@@ -36,6 +36,8 @@ const generateEmailTemplate = (name, email, userMessage) => `
 // Helper function to send an email via Nodemailer
 async function sendEmail(payload, message) {
   const { name, email, message: userMessage } = payload;
+  const emailAddress = process.env.EMAIL_ADDRESS || process.env.GMAIL_ADDRESS || process.env.RECEIVER_EMAIL;
+  const gmailPasskey = process.env.GMAIL_PASSKEY;
   
   const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -43,14 +45,14 @@ async function sendEmail(payload, message) {
     port: 587,
     secure: false,
     auth: {
-      user: process.env.EMAIL_ADDRESS,
-      pass: process.env.GMAIL_PASSKEY,
+      user: emailAddress,
+      pass: gmailPasskey,
     },
   });
 
   const mailOptions = {
-    from: `"Portfolio Contact Form" <${process.env.EMAIL_ADDRESS}>`, 
-    to: process.env.EMAIL_ADDRESS, 
+    from: `"Portfolio Contact Form" <${emailAddress}>`, 
+    to: emailAddress, 
     subject: `New Message From ${name}`, 
     text: message, 
     html: generateEmailTemplate(name, email, userMessage), 
@@ -80,12 +82,12 @@ export async function POST(request) {
 
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chat_id = process.env.TELEGRAM_CHAT_ID;
-    const emailAddress = process.env.EMAIL_ADDRESS;
+    const emailAddress = process.env.EMAIL_ADDRESS || process.env.GMAIL_ADDRESS || process.env.RECEIVER_EMAIL;
     const gmailPasskey = process.env.GMAIL_PASSKEY;
 
     // Validate email configuration
     if (!emailAddress || !gmailPasskey) {
-      console.error('EMAIL_ADDRESS or GMAIL_PASSKEY missing in environment variables.');
+      console.error('Email address or GMAIL_PASSKEY missing in environment variables.');
       return NextResponse.json({
         success: false,
         message: 'Server email credentials are not configured (EMAIL_ADDRESS / GMAIL_PASSKEY).',
