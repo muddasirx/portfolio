@@ -15,5 +15,5 @@ export const personalData = {
   leetcode: "",
   discord: "https://discord.com/users/1400920869018009710",
   devUsername: "muddasirx",
-  resume: "https://drive.google.com/file/d/1xLSklSUAXm5TC60wbl2cSx4qUNOfrLgG/view?usp=sharing" 
+  resume: "https://drive.google.com/file/d/11-ezcxfUVxEILTc1UboIrMwFIUVFo_YS/view?usp=sharing" 
 }
