@@ -8,6 +8,7 @@ import { FaFacebook, FaTwitterSquare } from "react-icons/fa";
 import { MdDownload } from "react-icons/md";
 import { RiContactsFill } from "react-icons/ri";
 import { FaInstagram } from "react-icons/fa";
+import { SiCredly } from "react-icons/si";
 
 function HeroSection() {
   return (
@@ -53,6 +54,16 @@ function HeroSection() {
             >
               <FaInstagram size={30} />
             </Link>
+            {personalData.showCredly && personalData.credly && (
+              <Link
+                href={personalData.credly}
+                target='_blank'
+                className="transition-all text-pink-500 hover:scale-125 duration-300"
+                title="Credly Badges"
+              >
+                <SiCredly size={50} />
+              </Link>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
@@ -127,11 +138,11 @@ function HeroSection() {
                 <span className="text-amber-300">Grafana</span>
                 <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">MySQL</span>
-                <span className="text-gray-400">{"', '"}</span>               
+                <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">PostgreSQL</span>
-                <span className="text-gray-400">{"', '"}</span>                
+                <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">MongoDB</span>
-                <span className="text-gray-400">{"', '"}</span>                
+                <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">Firebase</span>
                 <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">Git</span>

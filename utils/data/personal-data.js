@@ -10,10 +10,12 @@ export const personalData = {
   facebook: '',
   instagram: 'https://www.instagram.com/muddasirx/',
   linkedIn: 'https://www.linkedin.com/in/muhammad-muddasir-74a328306',
+  credly: 'https://www.credly.com/users/muhammad-muddasir.afd4979a/badges',
+  showCredly: true,
   twitter: '',
   stackOverflow: '',
   leetcode: "",
   discord: "https://discord.com/users/1400920869018009710",
   devUsername: "muddasirx",
-  resume: "https://drive.google.com/file/d/11-ezcxfUVxEILTc1UboIrMwFIUVFo_YS/view?usp=sharing" 
+  resume: "https://drive.google.com/file/d/11-ezcxfUVxEILTc1UboIrMwFIUVFo_YS/view?usp=sharing"
 }
