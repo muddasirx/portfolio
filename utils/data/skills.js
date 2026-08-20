@@ -9,6 +9,7 @@ export const skillsData = [
   'Docker Compose',
   'kubernetes',
   'GitLab CI',
+  'GitHub Actions',
   'Prometheus',
   'Grafana',
   'Terraform',
@@ -19,7 +20,7 @@ export const skillsData = [
   'MySQL',
   'PostgreSQL',
   'Git',
-  'Github',
+  'GitHub',
   'Flutter',
   'Dart'
 ]

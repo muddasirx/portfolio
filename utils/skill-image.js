@@ -117,7 +117,7 @@ export const skillsImage = (skill) => {
       return dockerCompose;
     case 'github':
       return github;
-    case 'github Actions':
+    case 'github actions':
       return githubActions;
     case 'gitlab ci':
       return gitlab;
