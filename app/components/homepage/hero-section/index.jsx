@@ -127,6 +127,8 @@ function HeroSection() {
                 <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">GCP</span>
                 <span className="text-gray-400">{"', '"}</span>
+                <span className="text-amber-300">GitHub Actions</span>
+                <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">GitLab CI</span>
                 <span className="text-gray-400">{"', '"}</span>
                 <span className="text-amber-300">Argo CD</span>
