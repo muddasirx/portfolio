@@ -1,7 +1,7 @@
 export const experiences = [
   {
     id: 1,
-    title: "Cloud Intern",
+    title: "Cloud Support Engineer",
     company: "Cloudelligent - [Onsite]",
     duration: "(May 2026 - Present)"
   },
