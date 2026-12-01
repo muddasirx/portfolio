@@ -1,8 +1,8 @@
 // @flow strict
 import { certifications } from "@/utils/data/certifications";
 import Image from "next/image";
-import { FaAws, FaAward } from "react-icons/fa";
-import { SiHashicorp, SiGooglecloud, SiMeta, SiMicrosoft,  SiAnthropic } from "react-icons/si";
+import { FaAws, FaAward, FaMicrosoft } from "react-icons/fa";
+import { SiHashicorp, SiGooglecloud, SiMeta, SiAnthropic } from "react-icons/si";
 import GlowCard from "../../helper/glow-card";
 import CloudAnimation from "./CloudAnimation";
 
@@ -24,7 +24,7 @@ function getOrgIcon(organization) {
     return <SiMeta size={36} className="text-[#0668E1] transition-all duration-300 group-hover:scale-110" />;
   }
   if (org.includes("microsoft")) {
-    return <SiMicrosoft size={36} className="text-[#00A4EF] transition-all duration-300 group-hover:scale-110" />;
+    return <FaMicrosoft size={36} className="text-[#00A4EF] transition-all duration-300 group-hover:scale-110" />;
   }
   return <FaAward size={36} className="text-[#16f2b3] transition-all duration-300 group-hover:scale-110" />;
 }
@@ -81,7 +81,7 @@ function Certifications() {
                           {getOrgIcon(cert.organization)}
                         </div>
                         <div className="w-full">
-                          <p className="text-sm sm:text-base mb-2 font-bold tracking-wide">
+                          <p className="text-sm sm:text-base mb-2 font-bold uppercase tracking-wide">
                             {cert.title}
                           </p>
                           <div className="flex items-center justify-between w-full">
