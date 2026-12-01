@@ -2,7 +2,7 @@
 import { certifications } from "@/utils/data/certifications";
 import Image from "next/image";
 import { FaAws, FaAward } from "react-icons/fa";
-import { SiHashicorp, SiGooglecloud, SiMeta, SiMicrosoft } from "react-icons/si";
+import { SiHashicorp, SiGooglecloud, SiMeta, SiMicrosoft,  SiAnthropic } from "react-icons/si";
 import GlowCard from "../../helper/glow-card";
 import CloudAnimation from "./CloudAnimation";
 
@@ -16,6 +16,9 @@ function getOrgIcon(organization) {
   }
   if (org.includes("google")) {
     return <SiGooglecloud size={36} className="text-[#4285F4] transition-all duration-300 group-hover:scale-110" />;
+  }
+  if (org.includes("anthropic")) {
+    return <SiAnthropic size={36} className="text-[#4285F4] transition-all duration-300 group-hover:scale-110" />;
   }
   if (org.includes("meta") || org.includes("facebook")) {
     return <SiMeta size={36} className="text-[#0668E1] transition-all duration-300 group-hover:scale-110" />;
@@ -78,7 +81,7 @@ function Certifications() {
                           {getOrgIcon(cert.organization)}
                         </div>
                         <div className="w-full">
-                          <p className="text-base sm:text-xl mb-2 font-bold uppercase tracking-wide">
+                          <p className="text-sm sm:text-base mb-2 font-bold tracking-wide">
                             {cert.title}
                           </p>
                           <div className="flex items-center justify-between w-full">
