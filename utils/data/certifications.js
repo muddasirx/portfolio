@@ -14,7 +14,7 @@ export const certifications = [
   {
     id: 3,
     title: "HashiCorp Certified Terraform Associate",
-    organization: "Amazon Web Services",
+    organization: "HashiCorp",
     issuedDate: "August 2026",
   },
   {
